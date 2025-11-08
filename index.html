@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeDynasty - Investment Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* AD PLACEHOLDER STYLES */
+        .ad-placeholder {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            color: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            border: 3px dashed #fff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .ad-banner { 
+            height: 90px; 
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .ad-medium { 
+            height: 250px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .ad-large { 
+            height: 600px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .ad-mobile { 
+            height: 100px; 
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        /* AD LAYOUT */
+        .ad-layout {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .main-content { 
+            flex: 1; 
+        }
+        
+        .sidebar { 
+            width: 300px; 
+        }
+        
+        /* AD LABELS */
+        .ad-label {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* Language Toggle and Calculator Button - UPDATED */
+        .top-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .toggle-btn {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .calculator-btn, .user-btn {
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .user-btn {
+            background-color: #27ae60;
+        }
+        
+        .toggle-btn:hover, .calculator-btn:hover, .user-btn:hover {
+            background-color: #1a252f;
+        }
+        
+        .user-btn:hover {
+            background-color: #219653;
+        }
+        
+        .control-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Header - UPDATED with bigger size and shadow */
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 10px;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            color: #e74c3c;
+            margin-bottom: 10px;
+            text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+        
+        /* TradingView Widget */
+        .tradingview-widget-container {
+            margin-bottom: 20px;
+            pointer-events: none;
+        }
+        
+        .tradingview-widget-container a {
+            pointer-events: none;
+        }
+        
+        /* Sections */
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e74c3c;
+            padding-bottom: 10px;
+        }
+        
+        /* Investment Options */
+        .investment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .option-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+            transition: transform 0.3s;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Table */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        
+        th, td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .serial-no {
+            width: 50px;
+            text-align: center;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        /* Jio Hotstar Style Animation - UPDATED with faster bubbles */
+        #animation-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .animation-logo {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #e74c3c, #f39c12, #3498db, #2ecc71, #9b59b6);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 0 50px rgba(231, 76, 60, 0.7);
+            animation: pulse 1.5s infinite alternate;
+        }
+        
+        .animation-logo-inner {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #e74c3c;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .animation-text {
+            color: white;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            animation: textGlow 1.5s infinite alternate;
+        }
+        
+        .animation-subtext {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+        
+        .loading-bar {
+            width: 300px;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 3px;
+            margin-top: 30px;
+            overflow: hidden;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            border-radius: 3px;
+            animation: loading 3s linear forwards;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 5s infinite linear;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 30px rgba(231, 76, 60, 0.7);
+            }
+            100% {
+                transform: scale(1.05);
+                box-shadow: 0 0 60px rgba(231, 76, 60, 0.9);
+            }
+        }
+        
+        @keyframes textGlow {
+            0% {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            }
+            100% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(231, 76, 60, 0.7);
+            }
+        }
+        
+        @keyframes loading {
+            0% {
+                width: 0%;
+            }
+            100% {
+                width: 100%;
+            }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* View Summary Button */
+        .summary-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        
+        .summary-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Modal */
+        .calculator-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .calculator-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .calculator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .calculator-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+        
+        .close-calculator {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .close-calculator:hover {
+            color: #e74c3c;
+        }
+        
+        .calculator-form {
+            margin-bottom: 20px;
+        }
+        
+        .calculator-result {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .summary-table th, .summary-table td {
+            padding: 8px 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .summary-table th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-top: 1px solid #ddd;
+            color: #7f8c8d;
+        }
+        
+        .contact-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1001;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .close-btn:hover {
+            color: #e74c3c;
+        }
+        
+        /* Live Market Section Styles - NEW ADDITION */
+        .live-market-section {
+            background-color: #0d1117;
+            color: white;
+            border-radius: 10px;
+            padding: 0;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .live-market-header {
+            background: #161b22;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.3em;
+            color: #00c3ff;
+            font-weight: bold;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        .live-market-tabs {
+            display: flex;
+            justify-content: space-around;
+            background: #161b22;
+            padding: 12px;
+            border-bottom: 1px solid #30363d;
+        }
+        
+        .live-market-tab {
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: white;
+        }
+        
+        .live-market-tab.active {
+            background: #00c3ff;
+            color: #000;
+            font-weight: bold;
+        }
+        
+        .live-market-list {
+            display: none;
+            background: #0d1117;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 10px;
+            gap: 8px;
+        }
+        
+        .live-market-item {
+            background: #161b22;
+            border: 1px solid #30363d;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 14px;
+            color: white;
+        }
+        
+        .live-market-item:hover {
+            background: #00c3ff;
+            color: #000;
+        }
+        
+        .live-chart-container {
+            width: 100%;
+            height: 500px;
+        }
+        
+        .live-chart-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        /* Registration Form Styles - ADDED FROM User.html */
+        .registration-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .registration-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .form-header-icon {
+            background: #e74c3c;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+        
+        .form-section {
+            margin-bottom: 15px;
+        }
+        
+        .form-section-title {
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            background: #f9f9f9;
+            transition: all 0.3s;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #e74c3c;
+            background: white;
+            box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.1);
+        }
+        
+        .help-text {
+            font-size: 0.75rem;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        .date-field {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .form-row .form-section {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .form-buttons {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .reg-btn {
+            background: linear-gradient(135deg, #27ae60, #219653);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .reg-btn:hover {
+            background: linear-gradient(135deg, #219653, #27ae60);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(39, 174, 96, 0.3);
+        }
+        
+        .reg-btn i {
+            margin-right: 5px;
+        }
+        
+        .data-container {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+        }
+        
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #28a745;
+            font-size: 0.9rem;
+        }
+        
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #dc3545;
+            font-size: 0.9rem;
+        }
+        
+        .info-message {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #17a2b8;
+            font-size: 0.9rem;
+        }
+        
+        .status-pending {
+            background: #d1edff;
+            color: #004085;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid #b3d7ff;
+        }
+        
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 15px;
+            }
+            
+            .animation-logo {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .animation-logo-inner {
+                width: 90px;
+                height: 90px;
+                font-size: 2rem;
+            }
+            
+            .animation-text {
+                font-size: 2rem;
+            }
+            
+            .animation-subtext {
+                font-size: 1rem;
+            }
+            
+            .loading-bar {
+                width: 250px;
+            }
+            
+            .investment-options {
+                flex-direction: column;
+            }
+            
+            .option-card {
+                min-width: 100%;
+            }
+            
+            table {
+                font-size: 0.8rem;
+            }
+            
+            th, td {
+                padding: 8px 10px;
+            }
+            
+            .top-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .calculator-btn, .user-btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+            
+            .contact-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .serial-no {
+                width: 40px;
+                font-size: 0.8rem;
+            }
+            
+            .live-chart-container {
+                height: 400px;
+            }
+            
+            .live-market-tabs {
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+            
+            .live-market-tab {
+                font-size: 0.8rem;
+                padding: 6px 8px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            /* Mobile responsive ads */
+            .ad-layout {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+            }
+            
+            .ad-medium, .ad-large {
+                height: 150px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            table {
+                font-size: 0.75rem;
+            }
+            
+            th, td {
+                padding: 6px 8px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .serial-no {
+                width: 30px;
+                font-size: 0.7rem;
+            }
+            
+            .live-chart-container {
+                height: 300px;
+            }
+            
+            .live-market-item {
+                font-size: 12px;
+                padding: 6px 8px;
+            }
+        }
+    </style>
+</head>
+
+<!-- ⚡ TradeDynasty Animation (TD moves left→right and bounces) -->
+<div id="td-final">
+  <canvas id="marketCanvas"></canvas>
+
+  <!-- बबल्स -->
+  <div id="bubbles">
+    <span style="--i:11"></span><span style="--i:15"></span><span style="--i:19"></span>
+    <span style="--i:22"></span><span style="--i:18"></span><span style="--i:25"></span>
+    <span style="--i:13"></span><span style="--i:16"></span>
+  </div>
+
+  <!-- सेंटर TD + टेक्स्ट -->
+  <div class="td-center">
+    <div class="td-logo-move">
+      <div class="td-inner">TD</div>
+    </div>
+    <div class="td-subtext">Your Gateway to Smart Investment<span class="dots"></span></div>
+  </div>
+
+  <!-- फ्लैश + लाल टेक्स्ट -->
+  <div id="td-flash"></div>
+  <div id="td-reveal">TradeDynasty</div>
+</div>
+
+<style>
+#td-final {
+  position: relative;
+  height: 150px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #0a0f1a 0%, #111c2d 50%, #0c1a28 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+}
+#marketCanvas { position:absolute; inset:0; width:100%; height:100%; }
+
+/* बबल्स */
+#bubbles {
+  position:absolute; bottom:0; width:100%; display:flex;
+  justify-content:space-around; z-index:2;
+}
+#bubbles span{
+  width:10px;height:10px;
+  background:hsla(calc(var(--i)*36),80%,70%,0.35);
+  border-radius:50%; box-shadow:0 0 6px currentColor;
+  animation:bubble 6s linear infinite;
+  animation-duration:calc(30s / var(--i));
+}
+@keyframes bubble{
+  0%{transform:translateY(0) scale(0.8);opacity:1;}
+  80%{opacity:0.6;transform:translateY(-100px) scale(1.1);}
+  100%{opacity:0;transform:translateY(-140px) scale(0);}
+}
+
+/* TD लोगो (लेफ्ट से राइट + ऊपर नीचे मूव) */
+.td-center{position:relative;z-index:5;text-align:center;}
+.td-logo-move{
+  width:100px;height:100px;margin:auto;
+  border-radius:50%;
+  background:radial-gradient(circle,#ffd700,#ffcc33,#ffea70);
+  display:flex;justify-content:center;align-items:center;
+  box-shadow:0 0 25px rgba(255,215,0,0.6);
+  animation:moveLR 6s linear infinite;
+}
+@keyframes moveLR{
+  0%{transform:translate(-100px,0);}
+  25%{transform:translate(-50px,-10px);}
+  50%{transform:translate(0,0);}
+  75%{transform:translate(50px,10px);}
+  100%{transform:translate(100px,0);}
+}
+.td-inner{
+  width:70px;height:70px;background:#fff;border-radius:50%;
+  display:flex;justify-content:center;align-items:center;
+  font-size:2rem;font-weight:bold;color:#c49b00;
+  text-shadow:0 0 15px #ffd700,0 0 25px #fff5a0;
+}
+.td-subtext{
+  margin-top:10px;font-size:1rem;color:#ddd;
+  text-shadow:0 0 6px #ffd700;
+  font-family:'Poppins',sans-serif;
+}
+.dots::after{
+  content:'';display:inline-block;width:0.8em;
+  animation:dots 1.2s steps(3,end) infinite;
+}
+@keyframes dots{
+  0%,20%{content:'';}40%{content:'.';}
+  60%{content:'..';}80%,100%{content:'...';}
+}
+
+/* Flash + Reveal */
+#td-flash{
+  position:absolute;inset:0;background:#fff;opacity:0;
+  z-index:10;transition:opacity .4s ease;
+}
+#td-reveal{
+  position:absolute;inset:0;background:#fff;color:red;
+  font-size:2.5rem;font-weight:900;font-family:'Poppins',sans-serif;
+  display:flex;justify-content:center;align-items:center;
+  opacity:0;z-index:11;transition:opacity .6s ease;
+}
+</style>
+
+<script>
+const canvas=document.getElementById("marketCanvas");
+const ctx=canvas.getContext("2d");
+function resizeCanvas(){
+  canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+}
+resizeCanvas();window.addEventListener("resize",resizeCanvas);
+
+// मार्केट लाइन + नंबर
+let points=[];
+for(let i=0;i<canvas.width;i+=5){
+  points.push({x:i,y:canvas.height/2+Math.random()*30-15});
+}
+let prices=[];
+for(let i=0;i<12;i++){
+  prices.push({
+    value:(Math.random()*50000+2000).toFixed(2),
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    color:["#00ff66","#ff3333","#00bfff","#ffcc33"][Math.floor(Math.random()*4)]
+  });
+}
+
+function drawMarket(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.beginPath();
+  ctx.moveTo(0,points[0].y);
+  for(let i=1;i<points.length;i++)ctx.lineTo(points[i].x,points[i].y);
+  ctx.strokeStyle="#00ff88";
+  ctx.lineWidth=2;ctx.shadowBlur=10;ctx.shadowColor="#00ff88";ctx.stroke();
+
+  points.shift();
+  const lastY=points[points.length-1].y;
+  const newY=lastY+Math.random()*15-7;
+  points.push({x:canvas.width,y:Math.min(canvas.height-10,Math.max(10,newY))});
+
+  prices.forEach(p=>{
+    p.value=(parseFloat(p.value)+(Math.random()*5-2.5)).toFixed(2);
+    ctx.font="bold 12px 'Courier New'";
+    ctx.fillStyle=p.color;ctx.shadowBlur=5;ctx.shadowColor=p.color;
+    ctx.fillText(p.value,p.x,p.y);
+  });
+}
+function animate(){drawMarket();requestAnimationFrame(animate);}animate();
+
+// Flash + Reveal
+const flash=document.getElementById("td-flash");
+const reveal=document.getElementById("td-reveal");
+const logo=document.querySelector(".td-logo-move");
+
+function cycle(){
+  logo.style.transform="scale(1.1)";
+  setTimeout(()=>logo.style.transform="",800);
+  setTimeout(()=>flash.style.opacity="1",1000);
+  setTimeout(()=>{
+    flash.style.opacity="0";
+    reveal.style.opacity="1";
+  },1200);
+  setTimeout(()=>reveal.style.opacity="0",2500);
+}
+setInterval(cycle,8000);
+</script>
+
+<body>
+    <!-- Animation Container -->
+    <div id="animation-container">
+        <div class="floating-shapes-container">
+            <!-- Floating shapes will be added by JavaScript -->
+        </div>
+        <div class="animation-logo">
+            <div class="animation-logo-inner">TD</div>
+        </div>
+        <div class="animation-text">TradeDynasty</div>
+        <div class="animation-subtext">Your Gateway to Smart Investments</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- Main Content (hidden initially) -->
+    <div id="main-content" style="display: none;">
+        <div class="container">
+            
+            <!-- 🎯 HEADER AD PLACEHOLDER -->
+            <div class="ad-placeholder ad-banner">
+                <div class="ad-label">HEADER AD</div>
+                📊 Premium Banner Ads (728x90) - यहाँ आएंगे High Value Ads
+            </div>
+
+            <!-- Language Toggle and Calculator Button - TOP LINE -->
+            <div class="top-controls">
+                <button class="toggle-btn" id="language-toggle">Switch to हिंदी</button>
+                <button class="calculator-btn" id="calculator-btn">📊 Calculator</button>
+                <!-- User Registration Button - UPDATED to open registration form directly -->
+                <button class="user-btn" id="user-registration-btn">👤 User Registration</button>
+            </div>
+            
+            <!-- Header - CENTERED WITH SHADOW -->
+            <div class="header">
+                <h1>TradeDynasty</h1>
+            </div>
+
+            <div class="ad-layout">
+                <!-- LEFT SIDEBAR AD -->
+                <div class="sidebar">
+                    <div class="ad-placeholder ad-medium">
+                        <div class="ad-label">LEFT SIDEBAR AD</div>
+                        📈 Sidebar Ads (300x250)<br>Medium Rectangle Ads यहाँ आएंगे
+                    </div>
+                </div>
+
+                <!-- MAIN CONTENT -->
+                <div class="main-content">
+                    
+                    <!-- 🔥 Crypto Market Widget by TradingView - NO CLICKABLE LINKS -->
+                    <div class="tradingview-widget-container">
+                        <div class="tradingview-widget-container__widget"></div>
+                        <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+                        {
+                            "symbols": [
+                                { "proName": "BINANCE:BTCUSDT", "title": "Bitcoin" },
+                                { "proName": "BINANCE:ETHUSDT", "title": "Ethereum" },
+                                { "proName": "BINANCE:BNBUSDT", "title": "BNB" },
+                                { "proName": "BINANCE:SOLUSDT", "title": "Solana" },
+                                { "proName": "BINANCE:DOGEUSDT", "title": "Dogecoin" }
+                            ],
+                            "showSymbolLogo": true,
+                            "colorTheme": "dark",
+                            "isTransparent": false,
+                            "displayMode": "adaptive",
+                            "locale": "en"
+                        }
+                        </script>
+                    </div>
+
+                    <!-- 🎯 MIDDLE AD 1 -->
+                    <div class="ad-placeholder ad-banner">
+                        <div class="ad-label">MIDDLE CONTENT AD 1</div>
+                        💰 Content के बीच Ads (728x90) - High CTR Ads यहाँ आएंगे
+                    </div>
+                    
+                    <!-- Registration Form Section - ADDED FROM User.html -->
+                    <div class="registration-section" id="registration-section" style="display: none;">
+                        <div class="form-header">
+                            <div class="form-header-icon">+</div>
+                            <span id="formTitle">New Investor Registration</span>
+                        </div>
+                        <div id="message"></div>
+                        <form id="registrationForm" class="registration-form">
+                            <div class="form-section">
+                                <div class="form-section-title" id="fullNameLabel">Full Name *</div>
+                                <input type="text" class="input-field" id="fullName" name="fullName" required>
+                            </div>
+                            
+                            <div class="form-section">
+                                <div class="form-section-title" id="mobileLabel">Mobile Number *</div>
+                                <input type="tel" class="input-field" id="mobile" name="mobile" pattern="[0-9]{10}" maxlength="10" required>
+                                <div class="help-text" id="mobileHelp">Enter 10-digit mobile number</div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-section">
+                                    <div class="form-section-title" id="districtLabel">District *</div>
+                                    <input type="text" class="input-field" id="district" name="district" required>
+                                </div>
+                                <div class="form-section">
+                                    <div class="form-section-title" id="stateLabel">State *</div>
+                                    <input type="text" class="input-field" id="state" name="state" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <div class="form-section-title" id="investDateLabel">Investment Date *</div>
+                                <input type="date" class="date-field" id="investDate" name="investDate" required>
+                            </div>
+                            
+                            <div class="form-section">
+                                <div class="form-section-title" id="investAmountLabel">Investment Amount ($) *</div>
+                                <input type="number" class="input-field" id="investAmount" name="investAmount" min="0" step="0.01" placeholder="Enter investment amount" required>
+                            </div>
+                            
+                            <div class="form-buttons">
+                                <button type="submit" class="reg-btn"><i class="fas fa-save"></i> <span id="submitBtnText">Submit Registration</span></button>
+                                <button type="button" class="reg-btn" onclick="loadRegistrationList()"><i class="fas fa-sync-alt"></i> <span id="refreshBtnText">Refresh</span></button>
+                                <button type="button" class="reg-btn" onclick="hideRegistrationForm()" style="background: #6c757d;"><i class="fas fa-times"></i> Close</button>
+                            </div>
+                        </form>
+
+                        <!-- Registration List -->
+                        <div style="margin-top: 30px;">
+                            <h3 class="section-title"><i class="fas fa-list"></i> <span id="listTitle">Registered Investors List</span></h3>
+                            
+                            <div class="data-container" id="registrationList">
+                                <p style="text-align: center; color: #666; padding: 20px;">Click "Refresh" to load registration data</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Live Market Section - NEW ADDITION -->
+                    <div class="live-market-section">
+                        <div class="live-market-header">📊 TradeDynasty Live Market</div>
+                        
+                        <div class="live-market-tabs">
+                            <div class="live-market-tab active" data-tab="forex">Forex</div>
+                            <div class="live-market-tab" data-tab="crypto">Crypto</div>
+                            <div class="live-market-tab" data-tab="index">Index</div>
+                            <div class="live-market-tab" data-tab="commodities">Commodities</div>
+                        </div>
+                        
+                        <div id="forex" class="live-market-list" style="display:flex;">
+                            <div class="live-market-item" data-symbol="FX:EURUSD">EUR/USD</div>
+                            <div class="live-market-item" data-symbol="FX:GBPUSD">GBP/USD</div>
+                            <div class="live-market-item" data-symbol="FX:USDJPY">USD/JPY</div>
+                            <div class="live-market-item" data-symbol="FX:AUDUSD">AUD/USD</div>
+                            <div class="live-market-item" data-symbol="FX:USDCHF">USD/CHF</div>
+                        </div>
+                        
+                        <div id="crypto" class="live-market-list">
+                            <div class="live-market-item" data-symbol="BINANCE:BTCUSDT">BTC/USDT</div>
+                            <div class="live-market-item" data-symbol="BINANCE:ETHUSDT">ETH/USDT</div>
+                            <div class="live-market-item" data-symbol="BINANCE:BNBUSDT">BNB/USDT</div>
+                            <div class="live-market-item" data-symbol="BINANCE:SOLUSDT">SOL/USDT</div>
+                            <div class="live-market-item" data-symbol="BINANCE:XRPUSDT">XRP/USDT</div>
+                        </div>
+                        
+                        <div id="index" class="live-market-list">
+                            <div class="live-market-item" data-symbol="FOREXCOM:SPXUSD">S&P 500</div>
+                            <div class="live-market-item" data-symbol="FOREXCOM:NSXUSD">NASDAQ 100</div>
+                            <div class="live-market-item" data-symbol="FOREXCOM:DJI">Dow Jones</div>
+                            <div class="live-market-item" data-symbol="OANDA:DE30EUR">DAX (Germany)</div>
+                            <div class="live-market-item" data-symbol="OANDA:UK100GBP">FTSE 100</div>
+                        </div>
+                        
+                        <div id="commodities" class="live-market-list">
+                            <div class="live-market-item" data-symbol="OANDA:XAUUSD">Gold</div>
+                            <div class="live-market-item" data-symbol="OANDA:XAGUSD">Silver</div>
+                            <div class="live-market-item" data-symbol="NYMEX:CL1!">Crude Oil</div>
+                            <div class="live-market-item" data-symbol="NYMEX:NG1!">Natural Gas</div>
+                            <div class="live-market-item" data-symbol="OANDA:BCOUSD">Brent Oil</div>
+                        </div>
+                        
+                        <div class="live-chart-container">
+                            <iframe id="chartFrame" class="live-chart-iframe"
+                                src="https://s.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol=FX:EURUSD&interval=1&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=0D1117&studies=[]&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&show_popup_button=1"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- 🎯 MIDDLE AD 2 -->
+                    <div class="ad-placeholder ad-banner">
+                        <div class="ad-label">MIDDLE CONTENT AD 2</div>
+                        📊 दूसरे Content के बीच Ads (728x90) - Additional Revenue
+                    </div>
+                    
+                    <!-- Objective Section -->
+                    <div class="section">
+                        <h2 class="section-title" id="objective-title">🎯 Objective</h2>
+                        <p id="objective-text">Your investment will return with profit in just 65 days — meaning your amount will double (investment + profit). This is a trading-based platform that operates with complete transparency.</p>
+                    </div>
+                    
+                    <!-- Investment Options -->
+                    <div class="section">
+                        <h2 class="section-title" id="investment-title">💵 Investment Options</h2>
+                        <p id="investment-text">You can choose any option for investment —</p>
+                        <div class="investment-options">
+                            <div class="option-card">
+                                <h3>1️⃣ $50 Investment</h3>
+                                <p id="option1-text">→ $100 return after 65 days</p>
+                            </div>
+                            <div class="option-card">
+                                <h3>2️⃣ $105 Investment</h3>
+                                <p id="option2-text">→ $210 return after 65 days</p>
+                            </div>
+                            <div class="option-card">
+                                <h3>Other Amount</h3>
+                                <p id="option3-text">→ Double return in 65 days</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 🎯 MOBILE AD -->
+                    <div class="ad-placeholder ad-mobile">
+                        <div class="ad-label">MOBILE AD</div>
+                        📱 Mobile Friendly Ads (320x100) - यहाँ आएंगे
+                    </div>
+                    
+                    <!-- Growth Rate -->
+                    <div class="section">
+                        <h2 class="section-title" id="growth-title">📈 Growth Rate</h2>
+                        <p id="growth-text">Daily growth: Approximately 1.072% per day<br>
+                        Weekly average return: Approximately 7.75% per week<br>
+                        👉 At this rate, the total return becomes approximately 100% in 65 days.</p>
+                    </div>
+                    
+                    <!-- Weekly Progress -->
+                    <div class="section">
+                        <h2 class="section-title" id="progress-title">📅 Weekly Progress Example</h2>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th id="week-header">Week</th>
+                                        <th id="duration-header">Duration (Days)</th>
+                                        <th id="return-header">Average Weekly Return</th>
+                                        <th id="balance50-header">Balance on $50</th>
+                                        <th id="balance105-header">Balance on $105</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="progress-table">
+                                    <!-- Table rows will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Final Result -->
+                    <div class="section">
+                        <h2 class="section-title" id="result-title">🔢 Final Result</h2>
+                        <p id="result-text">✅ If you invest $50 → You will receive $100 after 65 days.<br>
+                        ✅ If you invest $105 → You will receive $210 after 65 days.</p>
+                    </div>
+                    
+                    <!-- Summary -->
+                    <div class="section">
+                        <h2 class="section-title" id="summary-title">📊 Summary</h2>
+                        <p id="summary-text">This project shows that if you invest only once $50 or $105, and growth happens at an average rate of 1.072% per day, then by the 65th day your amount will be completely doubled. With a steady growth rate of approximately 7.75% every week, your investment will keep increasing continuously.</p>
+                    </div>
+                    
+                    <!-- Disclaimer -->
+                    <div class="section">
+                        <h2 class="section-title" id="disclaimer-title">⚠️ Important Disclaimer</h2>
+                        <p id="disclaimer-text">1️⃣ You can withdraw your money anytime after 48 to 72 hours of investment.<br>
+                        2️⃣ Only 100 investors will be included in this project — no new registrations for 65 days.<br>
+                        3️⃣ "65 Day Project" is becoming the world's largest and highest returning real trading project.<br>
+                        4️⃣ Its purpose is to prove how an experienced trader can earn consistent profit through systematic strategy and technical analysis despite market volatility.<br>
+                        5️⃣ The initial 65 days will be a trial phase.</p>
+                    </div>
+                    
+                    <!-- Special Message -->
+                    <div class="section">
+                        <h2 class="section-title" id="message-title">🌟 Special Message</h2>
+                        <p id="message-text">This project is not just an investment — rather it's an opportunity to learn and understand how a professional trader can earn stable profit despite market volatility.</p>
+                    </div>
+                    
+                    <!-- Rules & Conditions -->
+                    <div class="section">
+                        <h2 class="section-title" id="rules-title">📜 Rules & Conditions</h2>
+                        <p id="rules-text">1️⃣ A $2 transaction charge will apply on each withdrawal.<br>
+                        2️⃣ You can apply for withdrawal 10 days after investment.</p>
+                    </div>
+                    
+                    <!-- Special Bonus -->
+                    <div class="section">
+                        <h2 class="section-title" id="bonus-title">🎁 Special Bonus</h2>
+                        <p id="bonus-text">If an investor holder completes 20 registrations of $50 or 10 registrations of $100, then they will be given $50 bonus per month as a gift.</p>
+                    </div>
+                    
+                    <!-- Warning -->
+                    <div class="section">
+                        <h2 class="section-title" id="warning-title">⚠️ Special Warning:</h2>
+                        <p id="warning-text">Investors should consult their financial advisor before making any investment decisions. Invest in trading or cryptocurrency only after their advice.</p>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT SIDEBAR AD -->
+                <div class="sidebar">
+                    <div class="ad-placeholder ad-large">
+                        <div class="ad-label">RIGHT SIDEBAR AD</div>
+                        🚀 Large Vertical Ads (300x600)<br>High Value Vertical Ads यहाँ आएंगे
+                    </div>
+                </div>
+            </div>
+
+            <!-- 🎯 FOOTER AD -->
+            <div class="ad-placeholder ad-banner">
+                <div class="ad-label">FOOTER AD</div>
+                ⭐ Footer Banner Ads (728x90) - Closing Ads यहाँ आएंगे
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <p>TradeDynasty &copy; 2023. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investment Calculator Modal -->
+    <div class="calculator-modal" id="calculator-modal">
+        <div class="calculator-content">
+            <div class="calculator-header">
+                <h2 class="calculator-title" id="calculator-title">Investment Calculator</h2>
+                <button class="close-calculator" id="close-calculator">&times;</button>
+            </div>
+            <div class="calculator-form">
+                <div class="form-group">
+                    <label for="calc-amount" id="calc-amount-label">Investment Amount ($):</label>
+                    <input type="number" id="calc-amount" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="calc-date" id="calc-date-label">Investment Date:</label>
+                    <input type="date" id="calc-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="calc-weeks" id="calc-weeks-label">Select Week:</label>
+                    <select id="calc-weeks" required>
+                        <option value="">-- Select Week --</option>
+                        <option value="1">Week 1 (7.75%)</option>
+                        <option value="2">Week 2 (7.75%)</option>
+                        <option value="3">Week 3 (7.75%)</option>
+                        <option value="4">Week 4 (7.75%)</option>
+                        <option value="5">Week 5 (7.75%)</option>
+                        <option value="6">Week 6 (7.75%)</option>
+                        <option value="7">Week 7 (7.75%)</option>
+                        <option value="8">Week 8 (7.75%)</option>
+                        <option value="9">Week 9 (7.75%)</option>
+                        <option value="10">Week 10 (~2.2%)</option>
+                        <option value="65">Full 65 Days (100%)</option>
+                    </select>
+                </div>
+                <button type="button" class="submit-btn" id="calculate-btn">Calculate Profit</button>
+            </div>
+            <div class="calculator-result" id="calculator-result" style="display: none;">
+                <h3 id="result-title">Calculation Result</h3>
+                <div id="result-details"></div>
+                <table class="summary-table" id="summary-table">
+                    <thead>
+                        <tr>
+                            <th id="summary-week">Week</th>
+                            <th id="summary-date">Date</th>
+                            <th id="summary-return">Return</th>
+                            <th id="summary-balance">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summary-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script>
+        // आपका Google Apps Script URL
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbwoBzakbsWu8GnD4C94Al1tQy06pdUV2c88fDuWiA8Gp5yAEC0h7j7qOXSIvrG1ceQs/exec';
+        
+        let currentRegistrations = [];
+        let isHindi = false;
+        let registrationCounter = 1;
+        
+        // Language texts
+        const hindiTexts = {
+            formTitle: "नया निवेशक पंजीकरण",
+            fullNameLabel: "पूरा नाम *",
+            mobileLabel: "मोबाइल नंबर *",
+            mobileHelp: "10 अंकों का मोबाइल नंबर दर्ज करें",
+            districtLabel: "जिला *",
+            stateLabel: "राज्य *",
+            investDateLabel: "निवेश की तारीख *",
+            investAmountLabel: "निवेश राशि ($) *",
+            submitBtnText: "पंजीकरण सबमिट करें",
+            listTitle: "पंजीकृत निवेशकों की सूची",
+            refreshBtnText: "रिफ्रेश करें"
+        };
+        
+        const englishTexts = {
+            formTitle: "New Investor Registration",
+            fullNameLabel: "Full Name *",
+            mobileLabel: "Mobile Number *",
+            mobileHelp: "Enter 10-digit mobile number",
+            districtLabel: "District *",
+            stateLabel: "State *",
+            investDateLabel: "Investment Date *",
+            investAmountLabel: "Investment Amount ($) *",
+            submitBtnText: "Submit Registration",
+            listTitle: "Registered Investors List",
+            refreshBtnText: "Refresh"
+        };
+
+        // पेज लोड होने पर initialize करें
+        document.addEventListener('DOMContentLoaded', function() {
+            // आज की तारीख डिफॉल्ट के रूप में सेट करें
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('investDate').value = today;
+            
+            // Animation - UPDATED with faster bubbles
+            const shapesContainer = document.querySelector('.floating-shapes-container');
+            const lightColors = ['#ffb8b8', '#ffd8a8', '#a8d8ff', '#b8ffb8', '#e8b8ff'];
+            
+            for (let i = 0; i < 25; i++) {
+                const shape = document.createElement('div');
+                shape.classList.add('floating-shape');
+                
+                // Random properties for faster animation
+                const size = Math.random() * 40 + 10;
+                const color = lightColors[Math.floor(Math.random() * lightColors.length)];
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5; // Shorter delay
+                const duration = Math.random() * 8 + 4; // Faster animation (4-12 seconds)
+                
+                shape.style.width = size + 'px';
+                shape.style.height = size + 'px';
+                shape.style.backgroundColor = color;
+                shape.style.left = left + 'vw';
+                shape.style.animationDelay = delay + 's';
+                shape.style.animationDuration = duration + 's';
+                
+                shapesContainer.appendChild(shape);
+            }
+            
+            // Show animation for 3 seconds, then show main content
+            setTimeout(function() {
+                document.getElementById('animation-container').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            }, 3000);
+            
+            // Populate weekly progress table
+            populateProgressTable();
+            
+            // Set today's date as default
+            document.getElementById('calc-date').value = today;
+            
+            // User Registration Button Event
+            document.getElementById('user-registration-btn').addEventListener('click', showRegistrationForm);
+        });
+
+        // Show Registration Form
+        function showRegistrationForm() {
+            document.getElementById('registration-section').style.display = 'block';
+            // Scroll to registration form
+            document.getElementById('registration-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Hide Registration Form
+        function hideRegistrationForm() {
+            document.getElementById('registration-section').style.display = 'none';
+        }
+
+        // Populate weekly progress table
+        function populateProgressTable() {
+            const tableBody = document.getElementById('progress-table');
+            const weeklyReturn = 7.75; // 7.75% weekly return
+            
+            for (let week = 1; week <= 10; week++) {
+                const row = document.createElement('tr');
+                
+                const days = week * 7;
+                const balance50 = (50 * Math.pow(1 + weeklyReturn/100, week)).toFixed(2);
+                const balance105 = (105 * Math.pow(1 + weeklyReturn/100, week)).toFixed(2);
+                
+                row.innerHTML = `
+                    <td>${week}</td>
+                    <td>${days}</td>
+                    <td>${weeklyReturn}%</td>
+                    <td>$${balance50}</td>
+                    <td>$${balance105}</td>
+                `;
+                
+                tableBody.appendChild(row);
+            }
+        }
+
+        // Generate Registration ID in yyyymmddhh001 format
+        function generateRegistrationId() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            
+            // Get counter from localStorage or start from 1
+            let counter = localStorage.getItem('registrationCounter');
+            if (!counter) {
+                counter = 1;
+            } else {
+                counter = parseInt(counter) + 1;
+            }
+            
+            // Reset counter if it's a new day
+            const lastDate = localStorage.getItem('lastRegistrationDate');
+            if (lastDate !== `${year}${month}${day}`) {
+                counter = 1;
+                localStorage.setItem('lastRegistrationDate', `${year}${month}${day}`);
+            }
+            
+            localStorage.setItem('registrationCounter', counter);
+            
+            const counterStr = String(counter).padStart(3, '0');
+            return `TD${year}${month}${day}${hours}${counterStr}`;
+        }
+        
+        // Format date to DD/MM/YYYY
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            
+            try {
+                const date = new Date(dateString);
+                if (isNaN(date.getTime())) {
+                    return dateString; // Return original if invalid date
+                }
+                
+                const day = String(date.getDate()).padStart(2, '0');
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const year = date.getFullYear();
+                
+                return `${day}/${month}/${year}`;
+            } catch (e) {
+                return dateString; // Return original if error
+            }
+        }
+        
+        // Get status class based on status
+        function getStatusClass(status) {
+            if (!status) return 'status-pending';
+            
+            const statusLower = status.toLowerCase();
+            if (statusLower === 'approved') {
+                return 'status-approved';
+            } else if (statusLower === 'rejected') {
+                return 'status-rejected';
+            } else {
+                return 'status-pending';
+            }
+        }
+        
+        // भाषा बदलें
+        document.getElementById('language-toggle').addEventListener('click', function() {
+            const isEnglish = this.textContent === 'Switch to हिंदी';
+            
+            if (isEnglish) {
+                // Switch to Hindi
+                this.textContent = 'Switch to English';
+                document.getElementById('objective-title').textContent = '🎯 उद्देश्य';
+                document.getElementById('objective-text').textContent = 'आपका निवेश सिर्फ 65 दिनों में लाभ के साथ वापस आ जाएगा — मतलब आपकी राशि दोगुनी हो जाएगी (निवेश + लाभ)। यह एक ट्रेडिंग-आधारित प्लेटफॉर्म है जो पूरी पारदर्शिता के साथ संचालित होता है।';
+                document.getElementById('investment-title').textContent = '💵 निवेश विकल्प';
+                document.getElementById('investment-text').textContent = 'आप निवेश के लिए कोई भी विकल्प चुन सकते हैं —';
+                document.getElementById('option1-text').textContent = '→ 65 दिनों के बाद $100 वापसी';
+                document.getElementById('option2-text').textContent = '→ 65 दिनों के बाद $210 वापसी';
+                document.getElementById('option3-text').textContent = '→ 65 दिनों में दोगुनी वापसी';
+                document.getElementById('growth-title').textContent = '📈 विकास दर';
+                document.getElementById('growth-text').textContent = 'दैनिक वृद्धि: प्रतिदिन लगभग 1.072%\nसाप्ताहिक औसत रिटर्न: प्रति सप्ताह लगभग 7.75%\n👉 इस दर से, कुल रिटर्न 65 दिनों में लगभग 100% हो जाता है।';
+                document.getElementById('progress-title').textContent = '📅 साप्ताहिक प्रगति उदाहरण';
+                document.getElementById('week-header').textContent = 'सप्ताह';
+                document.getElementById('duration-header').textContent = 'अवधि (दिन)';
+                document.getElementById('return-header').textContent = 'औसत साप्ताहिक रिटर्न';
+                document.getElementById('balance50-header').textContent = '$50 पर शेष राशि';
+                document.getElementById('balance105-header').textContent = '$105 पर शेष राशि';
+                document.getElementById('result-title').textContent = '🔢 अंतिम परिणाम';
+                document.getElementById('result-text').textContent = '✅ यदि आप $50 का निवेश करते हैं → आपको 65 दिनों के बाद $100 मिलेंगे।\n✅ यदि आप $105 का निवेश करते हैं → आपको 65 दिनों के बाद $210 मिलेंगे।';
+                document.getElementById('summary-title').textContent = '📊 सारांश';
+                document.getElementById('summary-text').textContent = 'यह परियोजना दर्शाती है कि यदि आप केवल एक बार $50 या $105 का निवेश करते हैं, और वृद्धि औसतन 1.072% प्रतिदिन की दर से होती है, तो 65वें दिन तक आपकी राशि पूरी तरह से दोगुनी हो जाएगी। लगभग 7.75% प्रति सप्ताह की स्थिर वृद्धि दर के साथ, आपका निवेश लगातार बढ़ता रहेगा।';
+                document.getElementById('disclaimer-title').textContent = '⚠️ महत्वपूर्ण अस्वीकरण';
+                document.getElementById('disclaimer-text').textContent = '1️⃣ आप निवेश के 48 से 72 घंटे बाद कभी भी अपना पैसा निकाल सकते हैं।\n2️⃣ इस परियोजना में केवल 100 निवेशक शामिल किए जाएंगे — 65 दिनों तक कोई नया पंजीकरण नहीं।\n3️⃣ "65 दिवसीय परियोजना" दुनिया की सबसे बड़ी और सबसे अधिक रिटर्न देने वाली वास्तविक ट्रेडिंग परियोजना बन रही है।\n4️⃣ इसका उद्देश्य यह साबित करना है कि कैसे एक अनुभवी व्यापारी बाजार की अस्थिरता के बावजूद व्यवस्थित रणनीति और तकनीकी विश्लेषण के माध्यम से लगातार लाभ कमा सकता है।\n5️⃣ प्रारंभिक 65 दिन परीक्षण चरण होंगे।';
+                document.getElementById('message-title').textContent = '🌟 विशेष संदेश';
+                document.getElementById('message-text').textContent = 'यह परियोजना सिर्फ एक निवेश नहीं है — बल्कि यह सीखने और समझने का एक अवसर है कि कैसे एक पेशेवर व्यापारी बाजार की अस्थिरता के बावजूद स्थिर लाभ कमा सकता है।';
+                document.getElementById('rules-title').textContent = '📜 नियम और शर्तें';
+                document.getElementById('rules-text').textContent = '1️⃣ प्रत्येक निकासी पर $2 का लेन-देन शुल्क लागू होगा।\n2️⃣ आप निवेश के 10 दिन बाद निकासी के लिए आवेदन कर सकते हैं।';
+                document.getElementById('bonus-title').textContent = '🎁 विशेष बोनस';
+                document.getElementById('bonus-text').textContent = 'यदि कोई निवेशक धारक $50 के 20 पंजीकरण या $100 के 10 पंजीकरण पूरे करता है, तो उन्हें उपहार के रूप में प्रति माह $50 बोनस दिया जाएगा।';
+                document.getElementById('warning-title').textContent = '⚠️ विशेष चेतावनी:';
+                document.getElementById('warning-text').textContent = 'निवेशकों को कोई भी निवेश निर्णय लेने से पहले अपने वित्तीय सलाहकार से परामर्श करना चाहिए। उनकी सलाह के बाद ही ट्रेडिंग या क्रिप्टोकरेंसी में निवेश करें।';
+                document.getElementById('calculator-title').textContent = 'निवेश कैलकुलेटर';
+                document.getElementById('calc-amount-label').textContent = 'निवेश राशि ($):';
+                document.getElementById('calc-date-label').textContent = 'निवेश तिथि:';
+                document.getElementById('calc-weeks-label').textContent = 'सप्ताह चुनें:';
+                document.getElementById('calculate-btn').textContent = 'लाभ की गणना करें';
+                document.getElementById('result-title').textContent = 'गणना परिणाम';
+                document.getElementById('summary-week').textContent = 'सप्ताह';
+                document.getElementById('summary-date').textContent = 'तिथि';
+                document.getElementById('summary-return').textContent = 'वापसी';
+                document.getElementById('summary-balance').textContent = 'शेष राशि';
+
+                // Registration form Hindi texts
+                const texts = hindiTexts;
+                document.getElementById('formTitle').textContent = texts.formTitle;
+                document.getElementById('fullNameLabel').textContent = texts.fullNameLabel;
+                document.getElementById('mobileLabel').textContent = texts.mobileLabel;
+                document.getElementById('mobileHelp').textContent = texts.mobileHelp;
+                document.getElementById('districtLabel').textContent = texts.districtLabel;
+                document.getElementById('stateLabel').textContent = texts.stateLabel;
+                document.getElementById('investDateLabel').textContent = texts.investDateLabel;
+                document.getElementById('investAmountLabel').textContent = texts.investAmountLabel;
+                document.getElementById('submitBtnText').textContent = texts.submitBtnText;
+                document.getElementById('listTitle').textContent = texts.listTitle;
+                document.getElementById('refreshBtnText').textContent = texts.refreshBtnText;
+                
+                isHindi = true;
+            } else {
+                // Switch to English
+                this.textContent = 'Switch to हिंदी';
+                document.getElementById('objective-title').textContent = '🎯 Objective';
+                document.getElementById('objective-text').textContent = 'Your investment will return with profit in just 65 days — meaning your amount will double (investment + profit). This is a trading-based platform that operates with complete transparency.';
+                document.getElementById('investment-title').textContent = '💵 Investment Options';
+                document.getElementById('investment-text').textContent = 'You can choose any option for investment —';
+                document.getElementById('option1-text').textContent = '→ $100 return after 65 days';
+                document.getElementById('option2-text').textContent = '→ $210 return after 65 days';
+                document.getElementById('option3-text').textContent = '→ Double return in 65 days';
+                document.getElementById('growth-title').textContent = '📈 Growth Rate';
+                document.getElementById('growth-text').textContent = 'Daily growth: Approximately 1.072% per day\nWeekly average return: Approximately 7.75% per week\n👉 At this rate, the total return becomes approximately 100% in 65 days.';
+                document.getElementById('progress-title').textContent = '📅 Weekly Progress Example';
+                document.getElementById('week-header').textContent = 'Week';
+                document.getElementById('duration-header').textContent = 'Duration (Days)';
+                document.getElementById('return-header').textContent = 'Average Weekly Return';
+                document.getElementById('balance50-header').textContent = 'Balance on $50';
+                document.getElementById('balance105-header').textContent = 'Balance on $105';
+                document.getElementById('result-title').textContent = '🔢 Final Result';
+                document.getElementById('result-text').textContent = '✅ If you invest $50 → You will receive $100 after 65 days.\n✅ If you invest $105 → You will receive $210 after 65 days.';
+                document.getElementById('summary-title').textContent = '📊 Summary';
+                document.getElementById('summary-text').textContent = 'This project shows that if you invest only once $50 or $105, and growth happens at an average rate of 1.072% per day, then by the 65th day your amount will be completely doubled. With a steady growth rate of approximately 7.75% every week, your investment will keep increasing continuously.';
+                document.getElementById('disclaimer-title').textContent = '⚠️ Important Disclaimer';
+                document.getElementById('disclaimer-text').textContent = '1️⃣ You can withdraw your money anytime after 48 to 72 hours of investment.\n2️⃣ Only 100 investors will be included in this project — no new registrations for 65 days.\n3️⃣ "65 Day Project" is becoming the world\'s largest and highest returning real trading project.\n4️⃣ Its purpose is to prove how an experienced trader can earn consistent profit through systematic strategy and technical analysis despite market volatility.\n5️⃣ The initial 65 days will be a trial phase.';
+                document.getElementById('message-title').textContent = '🌟 Special Message';
+                document.getElementById('message-text').textContent = 'This project is not just an investment — rather it\'s an opportunity to learn and understand how a professional trader can earn stable profit despite market volatility.';
+                document.getElementById('rules-title').textContent = '📜 Rules & Conditions';
+                document.getElementById('rules-text').textContent = '1️⃣ A $2 transaction charge will apply on each withdrawal.\n2️⃣ You can apply for withdrawal 10 days after investment.';
+                document.getElementById('bonus-title').textContent = '🎁 Special Bonus';
+                document.getElementById('bonus-text').textContent = 'If an investor holder completes 20 registrations of $50 or 10 registrations of $100, then they will be given $50 bonus per month as a gift.';
+                document.getElementById('warning-title').textContent = '⚠️ Special Warning:';
+                document.getElementById('warning-text').textContent = 'Investors should consult their financial advisor before making any investment decisions. Invest in trading or cryptocurrency only after their advice.';
+                document.getElementById('calculator-title').textContent = 'Investment Calculator';
+                document.getElementById('calc-amount-label').textContent = 'Investment Amount ($):';
+                document.getElementById('calc-date-label').textContent = 'Investment Date:';
+                document.getElementById('calc-weeks-label').textContent = 'Select Week:';
+                document.getElementById('calculate-btn').textContent = 'Calculate Profit';
+                document.getElementById('result-title').textContent = 'Calculation Result';
+                document.getElementById('summary-week').textContent = 'Week';
+                document.getElementById('summary-date').textContent = 'Date';
+                document.getElementById('summary-return').textContent = 'Return';
+                document.getElementById('summary-balance').textContent = 'Balance';
+
+                // Registration form English texts
+                const texts = englishTexts;
+                document.getElementById('formTitle').textContent = texts.formTitle;
+                document.getElementById('fullNameLabel').textContent = texts.fullNameLabel;
+                document.getElementById('mobileLabel').textContent = texts.mobileLabel;
+                document.getElementById('mobileHelp').textContent = texts.mobileHelp;
+                document.getElementById('districtLabel').textContent = texts.districtLabel;
+                document.getElementById('stateLabel').textContent = texts.stateLabel;
+                document.getElementById('investDateLabel').textContent = texts.investDateLabel;
+                document.getElementById('investAmountLabel').textContent = texts.investAmountLabel;
+                document.getElementById('submitBtnText').textContent = texts.submitBtnText;
+                document.getElementById('listTitle').textContent = texts.listTitle;
+                document.getElementById('refreshBtnText').textContent = texts.refreshBtnText;
+                
+                isHindi = false;
+            }
+        });
+        
+        // फॉर्म सबमिशन हैंडलर
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            submitRegistration();
+        });
+        
+        // पंजीकरण सबमिट करें
+        async function submitRegistration() {
+            const form = document.getElementById('registrationForm');
+            const formData = new FormData(form);
+            
+            // Validation
+            const mobile = formData.get('mobile');
+            const investAmount = formData.get('investAmount');
+            
+            if (mobile.length !== 10) {
+                showMessage(isHindi ? 'कृपया 10 अंकों का मोबाइल नंबर दर्ज करें' : 'Please enter 10-digit mobile number', 'error');
+                return;
+            }
+            
+            if (!investAmount || parseFloat(investAmount) <= 0) {
+                showMessage(isHindi ? 'कृपया वैध निवेश राशि दर्ज करें' : 'Please enter valid investment amount', 'error');
+                return;
+            }
+            
+            showMessage(isHindi ? 'पंजीकरण प्रगति पर है...' : 'Registration in progress...', 'info');
+            
+            try {
+                // Generate Registration ID
+                const registrationId = generateRegistrationId();
+                
+                // Convert FormData to URL parameters
+                const params = new URLSearchParams();
+                params.append('registrationId', registrationId);
+                params.append('fullName', formData.get('fullName'));
+                params.append('mobile', formData.get('mobile'));
+                params.append('district', formData.get('district'));
+                params.append('state', formData.get('state'));
+                params.append('investDate', formData.get('investDate'));
+                params.append('investAmount', formData.get('investAmount'));
+                params.append('status', 'Pending....'); // Default status
+                
+                const response = await fetch(scriptURL, {
+                    method: 'POST',
+                    body: params
+                });
+                
+                const result = await response.text();
+                let data;
+                
+                try {
+                    data = JSON.parse(result);
+                } catch (e) {
+                    console.error('JSON parse error:', e);
+                    showMessage(isHindi ? 'सर्वर प्रतिक्रिया त्रुटि' : 'Server response error', 'error');
+                    return;
+                }
+                
+                if (data.result === 'success') {
+                    // Only show "Registration successful!" without ID
+                    showMessage(isHindi ? 'पंजीकरण सफल!' : 'Registration successful!', 'success');
+                    form.reset();
+                    
+                    // Reset date
+                    const today = new Date().toISOString().split('T')[0];
+                    document.getElementById('investDate').value = today;
+                    
+                    // Reload data
+                    setTimeout(() => loadRegistrationList(), 1000);
+                } else {
+                    showMessage(isHindi ? 'त्रुटि: ' + (data.error || 'अज्ञात त्रुटि') : 'Error: ' + (data.error || 'Unknown error'), 'error');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage(isHindi ? 'सर्वर कनेक्शन समस्या' : 'Server connection problem', 'error');
+            }
+        }
+        
+        // पंजीकरण सूची लोड करें
+        async function loadRegistrationList() {
+            const container = document.getElementById('registrationList');
+            container.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">' + 
+                (isHindi ? 'डेटा लोड हो रहा है...' : 'Data loading...') + '</p>';
+            
+            try {
+                const response = await fetch(scriptURL);
+                
+                if (!response.ok) throw new Error('Network error');
+                
+                const result = await response.text();
+                let data;
+                
+                try {
+                    data = JSON.parse(result);
+                } catch (e) {
+                    console.error('JSON parse error:', e);
+                    container.innerHTML = '<p style="text-align: center; color: #dc3545; padding: 20px;">' + 
+                        (isHindi ? 'डेटा प्रारूप त्रुटि' : 'Data format error') + '</p>';
+                    return;
+                }
+                
+                // Check if data is array (success) or has error
+                if (Array.isArray(data)) {
+                    currentRegistrations = data;
+                    // Reverse the array to show newest first
+                    currentRegistrations.reverse();
+                    displayRegistrationList(currentRegistrations);
+                } else if (data.result === 'error') {
+                    container.innerHTML = '<p style="text-align: center; color: #dc3545; padding: 20px;">' + 
+                        (isHindi ? 'त्रुटि: ' : 'Error: ') + data.error + '</p>';
+                } else {
+                    container.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">' + 
+                        (isHindi ? 'कोई पंजीकृत निवेशक नहीं मिला। पहले पंजीकरण करें।' : 'No registered investors found. Register first.') + '</p>';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                container.innerHTML = '<p style="text-align: center; color: #dc3545; padding: 20px;">' + 
+                    (isHindi ? 'डेटा लोड नहीं किया जा सका। इंटरनेट कनेक्शन जांचें।' : 'Could not load data. Check internet connection.') + '</p>';
+            }
+        }
+        
+        // पंजीकरण सूची दिखाएं - NEWEST FIRST
+        function displayRegistrationList(registrations) {
+            const container = document.getElementById('registrationList');
+            
+            if (!registrations || registrations.length === 0) {
+                container.innerHTML = '<p style="text-align: center; color: #666; padding: 20px;">' + 
+                    (isHindi ? 'कोई पंजीकृत निवेशक नहीं मिला। पहले पंजीकरण करें।' : 'No registered investors found. Register first.') + '</p>';
+                return;
+            }
+            
+            let html = `
+                <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>${isHindi ? 'पंजीकरण आईडी' : 'Registration ID'}</th>
+                            <th>${isHindi ? 'नाम' : 'Name'}</th>
+                            <th>${isHindi ? 'मोबाइल' : 'Mobile'}</th>
+                            <th>${isHindi ? 'राशि' : 'Amount'}</th>
+                            <th>${isHindi ? 'निवेश तिथि' : 'Investment Date'}</th>
+                            <th>${isHindi ? 'कार्रवाई स्थिति' : 'Action Status'}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            registrations.forEach(reg => {
+                const mobileDisplay = reg.mobile ? `XXXXXX${String(reg.mobile).slice(-4)}` : 'N/A';
+                const investment = parseFloat(reg.investAmount || 0);
+                
+                // Use status from Google Sheets, if not available use "Pending...."
+                const status = reg.status || 'Pending....';
+                const formattedDate = formatDate(reg.investDate);
+                const statusClass = getStatusClass(status);
+                
+                html += `
+                    <tr>
+                        <td><strong>${reg.registrationId || 'N/A'}</strong></td>
+                        <td>${reg.fullName || 'N/A'}</td>
+                        <td>${mobileDisplay}</td>
+                        <td>$${investment.toFixed(0)}</td>
+                        <td>${formattedDate}</td>
+                        <td><span class="${statusClass}">${status}</span></td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+        
+        // संदेश दिखाएं
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `<div class="${type}-message">${message}</div>`;
+            
+            if (type === 'success' || type === 'error') {
+                setTimeout(() => {
+                    messageDiv.innerHTML = '';
+                }, 5000);
+            }
+        }
+
+        // Close calculator modal
+        document.getElementById('close-calculator').addEventListener('click', function() {
+            document.getElementById('calculator-modal').style.display = 'none';
+        });
+
+        // Calculator functionality
+        document.getElementById('calculator-btn').addEventListener('click', function() {
+            document.getElementById('calculator-modal').style.display = 'flex';
+        });
+        
+        document.getElementById('calculate-btn').addEventListener('click', function() {
+            const amount = parseFloat(document.getElementById('calc-amount').value);
+            const date = document.getElementById('calc-date').value;
+            const weeks = document.getElementById('calc-weeks').value;
+            
+            if (!amount || !date || !weeks) {
+                alert('Please fill all fields');
+                return;
+            }
+            
+            const weeklyReturn = 7.75; // 7.75% weekly return
+            let totalReturn = 0;
+            let finalBalance = amount;
+            const tableBody = document.getElementById('summary-table-body');
+            tableBody.innerHTML = '';
+            
+            const investmentDate = new Date(date);
+            
+            if (weeks === '65') {
+                // Calculate for 65 days
+                const dailyGrowthRate = 1.072; // 1.072% per day
+                finalBalance = amount * 2; // Double the amount
+                totalReturn = finalBalance - amount;
+                
+                // Add rows for each week
+                let runningBalance = amount;
+                for (let week = 1; week <= 9; week++) {
+                    const weekDate = new Date(investmentDate);
+                    weekDate.setDate(weekDate.getDate() + (week * 7));
+                    const formattedDate = weekDate.toISOString().split('T')[0];
+                    
+                    const weeklyProfit = runningBalance * (weeklyReturn / 100);
+                    runningBalance += weeklyProfit;
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${week}</td>
+                        <td>${formattedDate}</td>
+                        <td>$${weeklyProfit.toFixed(2)}</td>
+                        <td>$${runningBalance.toFixed(2)}</td>
+                    `;
+                    tableBody.appendChild(row);
+                }
+                
+                // Add final row for day 65
+                const finalDate = new Date(investmentDate);
+                finalDate.setDate(finalDate.getDate() + 65);
+                const finalFormattedDate = finalDate.toISOString().split('T')[0];
+                
+                const finalProfit = finalBalance - runningBalance;
+                
+                const finalRow = document.createElement('tr');
+                finalRow.innerHTML = `
+                    <td>10</td>
+                    <td>${finalFormattedDate}</td>
+                    <td>$${finalProfit.toFixed(2)}</td>
+                    <td>$${finalBalance.toFixed(2)}</td>
+                `;
+                tableBody.appendChild(finalRow);
+            } else {
+                // Calculate for selected week
+                const selectedWeek = parseInt(weeks);
+                finalBalance = amount * Math.pow(1 + weeklyReturn/100, selectedWeek);
+                totalReturn = finalBalance - amount;
+                
+                // Add rows for each week up to selected week
+                let runningBalance = amount;
+                for (let week = 1; week <= selectedWeek; week++) {
+                    const weekDate = new Date(investmentDate);
+                    weekDate.setDate(weekDate.getDate() + (week * 7));
+                    const formattedDate = weekDate.toISOString().split('T')[0];
+                    
+                    const weeklyProfit = runningBalance * (weeklyReturn / 100);
+                    runningBalance += weeklyProfit;
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${week}</td>
+                        <td>${formattedDate}</td>
+                        <td>$${weeklyProfit.toFixed(2)}</td>
+                        <td>$${runningBalance.toFixed(2)}</td>
+                    `;
+                    tableBody.appendChild(row);
+                }
+            }
+            
+            // Display result
+            document.getElementById('result-details').innerHTML = `
+                <p><strong>Investment Amount:</strong> $${amount.toFixed(2)}</p>
+                <p><strong>Total Return:</strong> $${totalReturn.toFixed(2)}</p>
+                <p><strong>Final Balance:</strong> $${finalBalance.toFixed(2)}</p>
+            `;
+            
+            document.getElementById('calculator-result').style.display = 'block';
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(event) {
+            const calculatorModal = document.getElementById('calculator-modal');
+            
+            if (event.target === calculatorModal) {
+                calculatorModal.style.display = 'none';
+            }
+        });
+
+        // Live Market Tabs Functionality
+        const liveMarketTabs = document.querySelectorAll('.live-market-tab');
+        const liveMarketLists = document.querySelectorAll('.live-market-list');
+        const chartFrame = document.getElementById('chartFrame');
+        
+        liveMarketTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                liveMarketTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                liveMarketLists.forEach(list => list.style.display = 'none');
+                document.getElementById(tab.dataset.tab).style.display = 'flex';
+            });
+        });
+        
+        document.querySelectorAll('.live-market-item').forEach(market => {
+            market.addEventListener('click', () => {
+                const symbol = market.dataset.symbol;
+                chartFrame.src = `https://s.tradingview.com/widgetembed/?frameElementId=tradingview_chart&symbol=${symbol}&interval=1&hidesidetoolbar=0&symboledit=1&saveimage=0&toolbarbg=0D1117&studies=[]&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&show_popup_button=1`;
+            });
+        });
+    </script>
+</body>
+</html>
